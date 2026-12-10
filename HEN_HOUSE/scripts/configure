@@ -1143,6 +1143,35 @@ else
 fi
 rm -f conftest.$test_ext conftest$test_exeext
 
+cat >&5 <<EOF
+
+********************* unlink test ******************
+EOF
+
+printf $format "Checking for the 'unlink' function ... " >&2
+have_unlink='no'
+cat >conftest.$test_ext <<_ACEOF
+      program test_unlink
+      integer res, unlink
+      open(11,file='conftest.unl',status='unknown')
+      close(11)
+      res = unlink('conftest.unl')
+      if( res.ne.0 ) $exit_nonzero_status
+      $exit_zero_status
+      end
+_ACEOF
+if { (eval $test_compile) 2>&5; test_status=$?; (exit $test_status); }; then
+    if { ./conftest$test_exeext; mystatus=$?; (exit $mystatus); }; then
+        echo "yes" >&2
+        have_unlink='yes'
+    else
+        echo "no" >&2
+    fi
+else
+    echo "no" >&2
+fi
+rm -f conftest.$test_ext conftest$test_exeext conftest.unl
+
 inquire_for_dirs=no
 #if test "x$have_lstat" = xno; then
   cat >&5 <<EOF
@@ -2242,6 +2271,12 @@ elif test "x$inquire_for_dirs" = xyes; then
     cat $HEN_HOUSE/pieces/egs_isdir_v2.f >>machine.f
 else
     cat $HEN_HOUSE/pieces/egs_isdir_v3.f >>machine.f
+fi
+
+# unlink
+#
+if test "x$have_unlink" = xno; then
+    cat $HEN_HOUSE/pieces/egs_unlink.f >>machine.f
 fi
 
 # egs_fdate
