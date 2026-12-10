@@ -909,6 +909,12 @@ data fool_intel_optimizer/.false./;
 vacdst = 1e8;
 $set-region-by-region-defaults;
 
+" Electron rest mass as recommended by CODATA 2014"
+" http://physics.nist.gov/cgi-bin/cuu/Value?mec2mev"
+" Set here rather than by DATA in ;COMIN/USEFUL/;, which initialised the"
+" common block again in every routine that declares it"
+RM = 0.5109989461; PRM = 0.5109989461; PRMT2 = 1.0219978922; PZERO = 0.D0;
+
 eii_flag = 0; "No EII by default. "
 eii_xfile = 'Off';
 eii_L_factor = 1.0; "No L-shell EII xsection scaling by default"
