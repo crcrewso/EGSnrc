@@ -363,6 +363,7 @@ character*80 filnam;
 "entry srcini declarations"
 $INTEGER ICORRL;
 $LONG_INT TEMPDIV;
+$LONG_INT NPART_END; "last phsp particle in this partition (IPARALLEL>1)"
 $REAL    SCARG1,SCARG2,SCARG3,SCARG4;
 
 $INTEGER ICOUNT,IERROR;
@@ -2424,7 +2425,12 @@ ELSEIF(ISOURC = 21)["Full phase space for each particle"
 
     NPHSPN=NPHSPN+1;
 
-    IF(IPARALLEL>1 & PARNUM>0 & NPHSPN > INT(PARNUM*NCASE_PHSP/IPARALLEL))[
+    "Partition end is computed separately because Fortran does not guarantee"
+    "short-circuit evaluation of .AND.; avoids integer division by zero when"
+    "IPARALLEL=0"
+    IF(IPARALLEL>1 & PARNUM>0)[NPART_END=INT(PARNUM*NCASE_PHSP/IPARALLEL);]
+    ELSE[NPART_END=NCASE_PHSP;]
+    IF(IPARALLEL>1 & PARNUM>0 & NPHSPN > NPART_END)[
        NPHSPN=INT((PARNUM-1)*NCASE_PHSP/IPARALLEL)+1;
        OUTCNT=OUTCNT+1;
        OUTPUT;
@@ -2633,7 +2639,12 @@ ELSEIF(ISOURC = 22)["full phase space for each particle: from side"
 
     NPHSPN=NPHSPN+1;
 
-    IF(IPARALLEL>1 & PARNUM>0 & NPHSPN > INT(PARNUM*NCASE_PHSP/IPARALLEL))[
+    "Partition end is computed separately because Fortran does not guarantee"
+    "short-circuit evaluation of .AND.; avoids integer division by zero when"
+    "IPARALLEL=0"
+    IF(IPARALLEL>1 & PARNUM>0)[NPART_END=INT(PARNUM*NCASE_PHSP/IPARALLEL);]
+    ELSE[NPART_END=NCASE_PHSP;]
+    IF(IPARALLEL>1 & PARNUM>0 & NPHSPN > NPART_END)[
        NPHSPN=INT((PARNUM-1)*NCASE_PHSP/IPARALLEL)+1;
        OUTCNT=OUTCNT+1;
        OUTPUT;

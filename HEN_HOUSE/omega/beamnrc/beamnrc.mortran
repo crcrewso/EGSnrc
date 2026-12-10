@@ -11584,6 +11584,7 @@ $ENERGY PRECISION COS_THETA,SIN_THETA;"T>variable for ISOURC=1
 ;$LOCAL-VARIABLES-SOURCE31;
 
 $ENERGY PRECISION EREAD;
+$LONG_INT NPART_END; "T>last phsp particle in this partition (IPARALLEL>1)
 
 /* Many of the sources below don't set the weight!
    So, set it to 1 first and the sources that have a different or variable
@@ -12240,7 +12241,12 @@ ELSEIF(ISOURC = 21 | ISOURC=24)["Full phase space for each particle"
      ]
 #endif;
 
-     IF(IPARALLEL>1 & PARNUM>0 & INPHSP > INT(PARNUM*NNPHSP/IPARALLEL))[
+     "Partition end is computed separately because Fortran does not guarantee"
+     "short-circuit evaluation of .AND.; avoids integer division by zero when"
+     "IPARALLEL=0"
+     IF(IPARALLEL>1 & PARNUM>0)[NPART_END=INT(PARNUM*NNPHSP/IPARALLEL);]
+     ELSE[NPART_END=NNPHSP;]
+     IF(IPARALLEL>1 & PARNUM>0 & INPHSP > NPART_END)[
        INPHSP=INT((PARNUM-1)*NNPHSP/IPARALLEL)+1;
        OUTCNT=OUTCNT+1;
        OUTPUT ;
