@@ -1043,6 +1043,7 @@ REPLACE {$IAEA_OPEN_PHSP_FOR_WRITE(#,#,#,#,#,#,#);} WITH {;
 
 OUTPUT; (//' Sorry, this code has not been compiled with the IAEA phase'/
            ' space handling macros.'//);
+$CALL_EXIT(1);
 }
 ;
 
@@ -1050,6 +1051,7 @@ REPLACE {$IAEA_OPEN_PHSP_FOR_READ(#,#);} WITH {;
 
 OUTPUT; (//' Sorry, this code has not been compiled with the IAEA phase'/
            ' space handling macros.'//);
+$CALL_EXIT(1);
 }
 ;
 REPLACE {$IAEA_WRITE_PHSP_RECORD(#,#,#,#,#,#,#,#);} WITH {;}
