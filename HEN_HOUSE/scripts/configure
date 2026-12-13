@@ -2520,38 +2520,6 @@ else
 fi
 
 
-cat >&5 <<EOF
-
-********************* Compiling beamnrc progs ***************
-EOF
-
-for prog in beamdp ctcreate statdose readphsp dosxyz_show addphsp; do
-
-    printf $format "Compiling $prog ... " >&2
-
-    if test $prog = dosxyz_show || test $prog = ctcreate && test $have_c_compiler = no; then
-        echo "Skipping (no C compiler)" >&2;
-        echo "Skipping (no C compiler)" >&5;
-        continue
-    fi
-
-    if cd "$OMEGA_HOME/progs/$prog" 2>&5; then
-    if { $make_prog EGS_CONFIG=$HEN_HOUSE/specs/$conf_file >&5 2>&5;
-         test_status=$?; (exit $test_status); }; then
-            echo "OK" >&2;
-        else
-            echo "Failed" >&2
-            echo "Failed program was $make_prog EGS_CONFIG=$HEN_HOUSE/specs/$conf_file" >&5
-        fi
-    else
-        echo "Failed to change directory to $OMEGA_HOME/progs/$prog" >&2
-        echo "Something is wrong with your EGSnrc installation." >&2
-        echo "Failed to change to $OMEGA_HOME/progs/$prog" >&5
-        exit 1
-    fi
-done
-
-
 ###############################################################################
 #
 #                     C++ compiler
@@ -2678,6 +2646,40 @@ IAEA_PHSP_MACROS =
 EOF
 fi
 echo "OK" >&2
+
+
+# Built after the C++ section: beamdp and addphsp need the IAEA library and
+# IAEA_PHSP_MACROS from it (issues #49, #715).
+cat >&5 <<EOF
+
+********************* Compiling beamnrc progs ***************
+EOF
+
+for prog in beamdp ctcreate statdose readphsp dosxyz_show addphsp; do
+
+    printf $format "Compiling $prog ... " >&2
+
+    if test $prog = dosxyz_show || test $prog = ctcreate && test $have_c_compiler = no; then
+        echo "Skipping (no C compiler)" >&2;
+        echo "Skipping (no C compiler)" >&5;
+        continue
+    fi
+
+    if cd "$OMEGA_HOME/progs/$prog" 2>&5; then
+    if { $make_prog EGS_CONFIG=$HEN_HOUSE/specs/$conf_file >&5 2>&5;
+         test_status=$?; (exit $test_status); }; then
+            echo "OK" >&2;
+        else
+            echo "Failed" >&2
+            echo "Failed program was $make_prog EGS_CONFIG=$HEN_HOUSE/specs/$conf_file" >&5
+        fi
+    else
+        echo "Failed to change directory to $OMEGA_HOME/progs/$prog" >&2
+        echo "Something is wrong with your EGSnrc installation." >&2
+        echo "Failed to change to $OMEGA_HOME/progs/$prog" >&5
+        exit 1
+    fi
+done
 
 
 egs_config=$conf_file
