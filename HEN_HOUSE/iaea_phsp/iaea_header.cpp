@@ -156,6 +156,17 @@ int iaea_header_type::read_header ()
         record_constant[i] = (float)atof(line);
     };
 
+    // A variable that is not stored needs a constant. W is not checked:
+    // what a W flag of 0 means is an open question.
+    const char *variable_name[7] = {"X","Y","Z","U","V","W","Weight"};
+    for (int j=i;j<7;j++)
+    {
+        if(record_contents[j] > 0 || j == 5) continue;
+        printf("\n ERROR: %s is not stored (RECORD_CONTENTS) but has no value"
+               " in RECORD_CONSTANT\n",variable_name[j]);
+        return FAIL;
+    }
+
 // ******************************************************************************
 // 2. Mandatory description of the phsp
 
