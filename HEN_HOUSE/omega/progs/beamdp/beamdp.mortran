@@ -2088,6 +2088,8 @@ integer lnblnk1;
     "Read ph-sp particles"
     :LOOP-THROUGH-PH-SP-FILE:;
     IPARANOT=1; "START WITH THE FIRST PARTICLE IN FILE"
+    "IAEA files are read in sequence: go back to the first particle"
+    IF(i_iaea_in=1)[ $IAEA_SET_PHSP_RECORD(i_unit_in,1); ]
     NUMSCATTER=0;
     IIII=0;
     NHSTRY=0;"no. of primary histories"
