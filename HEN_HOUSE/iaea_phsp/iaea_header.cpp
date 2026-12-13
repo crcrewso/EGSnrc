@@ -162,8 +162,9 @@ int iaea_header_type::read_header ()
     for (int j=i;j<7;j++)
     {
         if(record_contents[j] > 0 || j == 5) continue;
-        printf("\n ERROR: %s is not stored (RECORD_CONTENTS) but has no value"
-               " in RECORD_CONSTANT\n",variable_name[j]);
+        printf("\n ERROR: RECORD_CONSTANT has no value for %s, which"
+               " RECORD_CONTENTS marks as not stored\n (constants are read"
+               " in the order X, Y, Z, U, V, W, Weight)\n",variable_name[j]);
         return FAIL;
     }
 
