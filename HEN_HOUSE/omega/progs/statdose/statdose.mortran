@@ -205,8 +205,10 @@ REPLACE {$NDIST1_MAX} WITH {15};  "Was 5  DR "
 " theoretically, one can plot 20 curves from one data set
 REPLACE {$MAXCURVE} WITH {10};
 
-" - maximum number of points in one curve I think which can be plotted
-REPLACE {$MAXPOINTS} WITH {400};
+" - maximum number of points in one curve: at least one more than the
+" longest profile ($MAXVOXEL), the extra point for xvgrplot's histograms.
+" xvgrplot.mortran writes at most its own MAX (400) points per curve
+REPLACE {$MAXPOINTS} WITH {MAX(400,$MAXVOXEL+1)};
 
 " - maximum number of voxels in each direction which can be used
 REPLACE {$MAXVOXX} WITH {128};
@@ -1166,7 +1168,8 @@ IF(IMAX(NDIST1) > $MAXVOXX | JMAX(NDIST1) > $MAXVOXY |
    KMAX(NDIST1) > $MAXVOXZ)[
    OUTPUT $MAXVOXX,$MAXVOXY,$MAXVOXZ;
    ( ///' One of dimensions is greater than allowed',
-   ' limits of ', 3I4// ' Adjust in statdose.mortran and recompile');
+   ' limits of ', 3I4// ' Adjust in statdose.mortran and recompile'/
+   ' (and MAX in xvgrplot.mortran to plot more than 400 points)');
    STOP;
 ]
 
